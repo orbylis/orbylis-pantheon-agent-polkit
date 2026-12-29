@@ -1,10 +1,10 @@
 
-Name:           oculus-pantheon-agent-polkit
+Name:           orbylis-pantheon-agent-polkit
 Version:        27.0
 Release:        %autorelease -b 10
 Summary:        Password prompts for administrative actions
 License:        LGPL-2.1-or-later AND GPL-3.0-or-later
-URL:            https://github.com/oculus-desktop/oculus-pantheon-agent-polkit
+URL:            https://github.com/orbylis/orbylis-pantheon-agent-polkit
 # This spec lives in the source repository; the archive is "git archive" of the released commit
 Source0:        %{name}-%{version}.tar.gz
 
@@ -36,7 +36,7 @@ rights.
 
 It originated at elementary OS
 (https://github.com/elementary/pantheon-agent-polkit) and is now maintained by
-Oculus Desktop.
+Orbylis Desktop.
 
 %prep
 %autosetup
@@ -47,7 +47,7 @@ Oculus Desktop.
 
 %install
 %meson_install
-%find_lang io.elementary.desktop.agent-polkit
+%find_lang org.orbylis.desktop.agent-polkit
 
 %check
 # as the repositories' CI runs them: a virtual X display, no accessibility bus, software rendering
@@ -56,20 +56,20 @@ export XDG_RUNTIME_DIR="$(mktemp -d)"
 xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpath_builddir} --print-errorlogs --timeout-multiplier 3
 
 %post
-%systemd_user_post io.elementary.desktop.agent-polkit.service
+%systemd_user_post org.orbylis.desktop.agent-polkit.service
 
 %preun
-%systemd_user_preun io.elementary.desktop.agent-polkit.service
+%systemd_user_preun org.orbylis.desktop.agent-polkit.service
 
 %postun
-%systemd_user_postun io.elementary.desktop.agent-polkit.service
+%systemd_user_postun org.orbylis.desktop.agent-polkit.service
 
-%files -f io.elementary.desktop.agent-polkit.lang
+%files -f org.orbylis.desktop.agent-polkit.lang
 %license COPYING
-%{_userunitdir}/io.elementary.desktop.agent-polkit.service
+%{_userunitdir}/org.orbylis.desktop.agent-polkit.service
 %{_libexecdir}/policykit-1-pantheon/
-%{_datadir}/applications/io.elementary.desktop.agent-polkit.desktop
-%{_metainfodir}/io.elementary.desktop.agent-polkit.metainfo.xml
+%{_datadir}/applications/org.orbylis.desktop.agent-polkit.desktop
+%{_metainfodir}/org.orbylis.desktop.agent-polkit.metainfo.xml
 
 %changelog
 %autochangelog

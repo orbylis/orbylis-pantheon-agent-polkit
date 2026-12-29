@@ -52,7 +52,7 @@ public sealed class Ag.GcrPasswordDialog : Granite.MessageDialog, PantheonWaylan
         // The "remember" choice (gcr-ssh-agent: "Automatically unlock this key whenever I'm logged in").
         // Callers only store the password in the Secret Service when it is ticked, so without this
         // checkbox SSH key passphrases would be asked for again at every login.
-        // Oculus: ticked by default so the first prompt saves the passphrase.
+        // Orbylis: ticked by default so the first prompt saves the passphrase.
         if (prompt.choice_label != null && prompt.choice_label != "") {
             choice_check = new Gtk.CheckButton.with_label (prompt.choice_label) {
                 active = true

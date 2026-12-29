@@ -1,7 +1,7 @@
 // The authentication dialog and agent against a fake polkit session, and "Ask for Permission" against a fake
 // family service
 
-[DBus (name = "com.oculusdesktop.Family1")]
+[DBus (name = "org.orbylis.Family1")]
 public class FakeFamily : Object {
     public signal void requests_changed ();
 
@@ -130,15 +130,15 @@ static void choosing_who () {
 
 static void app_access () {
     var details = new Polkit.Details ();
-    details.insert ("oculus.app-name", "Backup");
-    details.insert ("oculus.grant-name", "Back up everything");
-    details.insert ("oculus.grant-description", "Copies all files.");
+    details.insert ("orbylis.app-name", "Backup");
+    details.insert ("orbylis.grant-name", "Back up everything");
+    details.insert ("orbylis.grant-description", "Copies all files.");
     details.insert (
-        "oculus.capabilities",
+        "orbylis.capabilities",
         "CAP_SYS_ADMIN\ta\nCAP_SETUID\tb\nCAP_DAC_OVERRIDE\tc\nCAP_DAC_READ_SEARCH\td\nCAP_CHOWN\te\n" +
         "CAP_FOWNER\tf\nCAP_NET_ADMIN\tg\nCAP_NET_BIND_SERVICE\th\nCAP_SYS_TIME\tSet the clock\nbroken"
     );
-    details.insert ("oculus.keeps", "yes");
+    details.insert ("orbylis.keeps", "yes");
     var dialog = dialog_for (identities (), details, new Cancellable ());
 
     assert_nonnull (label_containing (dialog, "Backup asks for access."));
@@ -287,10 +287,10 @@ private class Fixture {
         try {
             connection = new DBusConnection.for_address_sync (test_bus.get_bus_address (),
                 DBusConnectionFlags.AUTHENTICATION_CLIENT | DBusConnectionFlags.MESSAGE_BUS_CONNECTION);
-            connection.register_object ("/com/oculusdesktop/Family1", family);
+            connection.register_object ("/org/orbylis/Family1", family);
             connection.call_sync (
                 "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "RequestName",
-                new Variant ("(su)", "com.oculusdesktop.Family1", 0), null, DBusCallFlags.NONE, -1
+                new Variant ("(su)", "org.orbylis.Family1", 0), null, DBusCallFlags.NONE, -1
             );
         } catch (Error e) {
             error (e.message);

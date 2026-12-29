@@ -1,9 +1,9 @@
 /*
  * SPDX-License-Identifier: LGPL-2.1-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
-[DBus (name = "com.oculusdesktop.Family1")]
+[DBus (name = "org.orbylis.Family1")]
 private interface Ag.Family : Object {
     public signal void requests_changed ();
     public abstract async string prepare_prompt (string cookie) throws GLib.Error;
@@ -11,7 +11,7 @@ private interface Ag.Family : Object {
 }
 
 /* "Ask for Permission": for an account a parent supervises, the parent can answer this prompt from their own
- * computer. The family service (oculus-family) does the asking and, once approved, answers polkit itself; all it
+ * computer. The family service (orbylis-family) does the asking and, once approved, answers polkit itself; all it
  * needs from here is which prompt this is. */
 public class Ag.FamilyAsk : Gtk.Box {
     /* A parent approved: nothing more to type */
@@ -55,8 +55,8 @@ public class Ag.FamilyAsk : Gtk.Box {
 
     private async void connect_service () {
         try {
-            var proxy = yield Bus.get_proxy<Family> (BusType.SYSTEM, "com.oculusdesktop.Family1",
-                                                     "/com/oculusdesktop/Family1", DBusProxyFlags.DO_NOT_AUTO_START);
+            var proxy = yield Bus.get_proxy<Family> (BusType.SYSTEM, "org.orbylis.Family1",
+                                                     "/org/orbylis/Family1", DBusProxyFlags.DO_NOT_AUTO_START);
             if (((DBusProxy) proxy).g_name_owner == null) {
                 return;
             }

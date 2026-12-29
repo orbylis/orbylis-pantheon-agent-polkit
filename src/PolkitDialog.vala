@@ -56,7 +56,7 @@ public class Ag.PolkitDialog : PortalDialog {
 
         title = _("Authentication Required");
         secondary_text = message;
-        // Oculus Desktop: an app's access is drawn from its parts (oculus-app-services), in our words around the app's
+        // Orbylis Desktop: an app's access is drawn from its parts (orbylis-app-services), in our words around the app's
         var access = app_access (details);
 
         password_entry = new Gtk.PasswordEntry () {
@@ -135,8 +135,8 @@ public class Ag.PolkitDialog : PortalDialog {
     /* The box for a prompt the app services host described, replacing the plain message; null for any other. polkit
      * takes such details from root alone, so they are the host's. */
     private Gtk.Widget? app_access (Polkit.Details details) {
-        var app = details.lookup ("oculus.app-name");
-        var name = details.lookup ("oculus.grant-name");
+        var app = details.lookup ("orbylis.app-name");
+        var name = details.lookup ("orbylis.grant-name");
         if (app == null || name == null) {
             return null;
         }
@@ -146,8 +146,8 @@ public class Ag.PolkitDialog : PortalDialog {
             margin_bottom = 6
         };
         box.append (access_line (_("The app says: %s. %s").printf (name,
-                                                                   details.lookup ("oculus.grant-description"))));
-        var capabilities = details.lookup ("oculus.capabilities") ?? "";
+                                                                   details.lookup ("orbylis.grant-description"))));
+        var capabilities = details.lookup ("orbylis.capabilities") ?? "";
         if (capabilities != "") {
             box.append (access_line (_("It will be able to:")));
             foreach (unowned var entry in capabilities.split ("\n")) {
@@ -157,7 +157,7 @@ public class Ag.PolkitDialog : PortalDialog {
                 }
             }
         }
-        if (details.lookup ("oculus.keeps") == "yes") {
+        if (details.lookup ("orbylis.keeps") == "yes") {
             var keeps = access_line (_("This app will keep this access and won’t ask again until you remove it in Security & Privacy."));
             keeps.add_css_class (Granite.CssClass.WARNING);
             box.append (keeps);
@@ -353,7 +353,7 @@ public class Ag.PolkitDialog : PortalDialog {
     }
 
     private void on_pk_request (string request, bool echo_on) {
-        // Oculus Desktop: pam_oculus_pin (polkit-1 stack, local sessions only) asks "Password or PIN" when the account
+        // Orbylis Desktop: pam_orbylis_pin (polkit-1 stack, local sessions only) asks "Password or PIN" when the account
         // has a PIN; the password prompt of the stack behind it asks "Password". Say what the field takes.
         if (request.has_prefix ("Password or PIN")) {
             password_entry.placeholder_text = _("Password or PIN");

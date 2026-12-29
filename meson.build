@@ -1,5 +1,5 @@
 project(
-    'io.elementary.desktop.agent-polkit',
+    'org.orbylis.desktop.agent-polkit',
     'vala', 'c',
     version: '27.0',
     meson_version: '>= 1.1'
